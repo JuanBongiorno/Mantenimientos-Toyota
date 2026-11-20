@@ -147,6 +147,10 @@
             <h2>Agregar Observaciones</h2>
             <label for="observationsText">Escribe tus observaciones aquí:</label>
             <textarea id="observationsText" placeholder="Ingresa tus comentarios..."></textarea>
+            <label for="contactName">Nombre y apellido:</label>
+            <input type="text" id="contactName" placeholder="Ej: Juan Pérez">
+            <label for="contactPhone">Teléfono/s de contacto:</label>
+            <input type="text" id="contactPhone" placeholder="Ej: 2804-123456 / 2804-654321">
             <button onclick="sendObservations()">Enviar Observaciones</button>
         </div>
     </div>
@@ -341,15 +345,29 @@
         function closeObservationsModal() {
             document.getElementById('observationsModal').style.display = 'none';
             document.getElementById('observationsText').value = ''; // Limpiar el texto al cerrar
+            document.getElementById('contactName').value = ''; // Limpiar el nombre al cerrar
+            document.getElementById('contactPhone').value = ''; // Limpiar el teléfono al cerrar
         }
 
         function sendObservations() {
             const observations = document.getElementById('observationsText').value.trim();
+            const contactName = document.getElementById('contactName').value.trim();
+            const contactPhone = document.getElementById('contactPhone').value.trim();
             const dispenserId = document.getElementById('dispenserId').value.trim();
             const resultDiv = document.getElementById('result'); // Obtener el div de resultados
 
             if (!observations) {
                 alert('Por favor, escribe tus observaciones antes de enviar.');
+                return;
+            }
+
+            if (!contactName) {
+                alert('Por favor, ingresa tu nombre y apellido antes de enviar.');
+                return;
+            }
+
+            if (!contactPhone) {
+                alert('Por favor, ingresa un teléfono de contacto antes de enviar.');
                 return;
             }
 
@@ -367,7 +385,7 @@
 
             const subject = encodeURIComponent(`Observaciones sobre Dispenser ID: ${dispenserId}`);
             // Incluir dispenserInfo en el cuerpo del correo
-            const body = encodeURIComponent(`ID del Dispenser: ${dispenserId}\n\nObservaciones:\n${observations}${dispenserInfo}`);
+            const body = encodeURIComponent(`ID del Dispenser: ${dispenserId}\n\nObservaciones:\n${observations}\n\nNombre y apellido:\n${contactName}\n\nTeléfono/s de contacto:\n${contactPhone}${dispenserInfo}`);
             
             // Usar mailto para abrir el cliente de correo predeterminado del usuario
             window.location.href = `mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${body}`;
