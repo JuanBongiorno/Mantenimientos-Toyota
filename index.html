@@ -3,170 +3,454 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Información del Dispenser</title>
+    <meta name="theme-color" content="#0b4166">
+    <title>Reporte de desperfectos | Toyota</title>
     <style>
-        body {
-            background-image: url(./freepik__upload__37400.png);
-            background-repeat: no-repeat;
-            background-size: cover;
+        :root {
+            color-scheme: light;
             font-family: Arial, sans-serif;
+            color: #153047;
+            background: #eaf2f7;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px 16px;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            background-color: #f4f4f4;
-            margin: 0;
-            flex-direction: column;
-        }
-        .container {
-            opacity: 80%;
-            background-color: #fff;
-            padding: 20px 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            width: 90%;
-            max-width: 400px;
-            position: relative; /* Necesario para el modal */
-        }
-        h1 {
-            color: #333;
-            margin-bottom: 20px;
-        }
-        label {
-            display: block;
-            margin-bottom: 8px;
-            color: #555;
-            font-weight: bold;
-        }
-        input[type="text"] {
-            width: calc(100% - 20px);
-            padding: 10px;
-            margin-bottom: 20px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            box-sizing: border-box;
-        }
-        button {
-            background-color: #007bff;
-            color: white;
-            padding: 10px 15px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-            transition: background-color 0.3s ease;
-            margin: 5px; /* Espacio entre botones */
-        }
-        button:hover {
-            background-color: #0056b3;
-        }
-        #result {
-            margin-top: 20px;
-            text-align: left;
-            border-top: 1px solid #eee;
-            padding-top: 15px;
-        }
-        .result-item {
-            margin-bottom: 10px;
-            color: #333;
-        }
-        .result-item strong {
-            color: #007bff;
-        }
-        #error-message {
-            color: red;
-            margin-top: 15px;
-            font-weight: bold;
+            background-color: #dcecf3;
+            background-image: linear-gradient(rgba(9, 42, 65, 0.24), rgba(9, 42, 65, 0.24)), url("./fondo-textura-optimizado.jpg");
+            background-position: center;
+            background-size: cover;
+            background-attachment: fixed;
         }
 
-        /* Estilos para el modal de observaciones */
-        .modal {
-            display: none; /* Oculto por defecto */
-            position: fixed; /* Posición fija para cubrir toda la pantalla */
-            z-index: 1; /* Estar por encima de otros elementos */
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto; /* Habilitar scroll si es necesario */
-            background-color: rgba(0,0,0,0.4); /* Fondo semi-transparente */
-            justify-content: center;
+        .page-shell {
+            width: min(100%, 720px);
+            overflow: hidden;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 16px 48px rgba(7, 37, 58, 0.24);
+        }
+
+        .brand-header {
+            min-height: 102px;
+            display: flex;
             align-items: center;
+            gap: 20px;
+            padding: 16px 28px;
+            border-bottom: 1px solid #e5edf2;
+            background: #fff;
         }
-        .modal-content {
-            background-color: #fefefe;
-            margin: auto; /* Centrar vertical y horizontalmente */
-            padding: 20px;
-            border: 1px solid #888;
-            border-radius: 8px;
-            width: 80%;
-            max-width: 500px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-            text-align: left;
+
+        .brand-logo {
+            width: 126px;
+            height: 68px;
+            object-fit: contain;
         }
-        .close-button {
-            color: #aaa;
-            float: right;
-            font-size: 28px;
-            font-weight: bold;
+
+        .brand-divider {
+            width: 1px;
+            height: 42px;
+            background: #d5e1e9;
         }
-        .close-button:hover,
-        .close-button:focus {
-            color: black;
-            text-decoration: none;
-            cursor: pointer;
+
+        .brand-caption {
+            max-width: 150px;
+            color: #0b4166;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.5;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
+
+        main {
+            padding: 24px 28px 28px;
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: #0876a8;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            color: #0b3452;
+            font-size: clamp(23px, 5vw, 30px);
+            line-height: 1.2;
+        }
+
+        .intro {
+            margin: 9px 0 20px;
+            color: #536b7c;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        .card {
+            margin-top: 14px;
+            padding: 18px;
+            border: 1px solid #d5e2eb;
+            border-radius: 12px;
+            background: #f8fbfd;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 14px;
+            color: #123d5d;
+            font-size: 16px;
+        }
+
+        .step-number {
+            width: 25px;
+            height: 25px;
+            flex: 0 0 25px;
+            display: inline-grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #dff2fa;
+            color: #086895;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        #equipment-search:not([hidden]) + #result:not(:empty) {
+            margin-top: 14px;
+        }
+
+        #result h2 {
+            margin: 0 0 12px;
+            color: #153d59;
+            font-size: 15px;
+        }
+
+        .device-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 18px;
+        }
+
+        .device-field {
+            min-width: 0;
+            padding: 10px 0;
+            border-top: 1px solid #dce7ee;
+        }
+
+        .device-label {
+            display: block;
+            margin-bottom: 5px;
+            color: #597487;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .device-value {
+            display: block;
+            overflow-wrap: anywhere;
+            color: #183a54;
+            font-size: 13px;
+            line-height: 1.45;
+            white-space: pre-wrap;
+        }
+
+        .status {
+            margin: 0;
+            color: #536b7c;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .status.error {
+            color: #a12e27;
+        }
+
+        .status.loading::before {
+            width: 9px;
+            height: 9px;
+            display: inline-block;
+            margin-right: 8px;
+            border: 2px solid #b9d8e8;
+            border-top-color: #0876a8;
+            border-radius: 50%;
+            content: "";
+            vertical-align: -1px;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .field {
+            margin-top: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #264a64;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        input,
         textarea {
-            width: calc(100% - 20px);
-            padding: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            box-sizing: border-box;
-            min-height: 100px;
+            width: 100%;
+            border: 1px solid #c8d8e3;
+            border-radius: 7px;
+            background: #fff;
+            color: #183a54;
+            font: inherit;
+            font-size: 14px;
+        }
+
+        input {
+            min-height: 42px;
+            padding: 10px 12px;
+        }
+
+        textarea {
+            min-height: 116px;
+            padding: 12px;
             resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #0876a8;
+            outline: 3px solid rgba(8, 118, 168, 0.16);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #8497a5;
+        }
+
+        .submit-button {
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+            padding: 0 18px;
+            border: 0;
+            border-radius: 7px;
+            background: #0b4166;
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            transition: background-color 0.2s ease;
+        }
+
+        .submit-button:hover:not(:disabled) {
+            background: #07547e;
+        }
+
+        .submit-button:focus-visible {
+            outline: 3px solid rgba(8, 118, 168, 0.3);
+            outline-offset: 2px;
+        }
+
+        .submit-button:disabled {
+            background: #8799a6;
+            cursor: not-allowed;
+        }
+
+        .form-note {
+            margin: 11px 0 0;
+            color: #6a7f8e;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 520px) {
+            body {
+                align-items: flex-start;
+                padding: 12px;
+            }
+
+            .page-shell {
+                border-radius: 13px;
+            }
+
+            .brand-header {
+                min-height: 82px;
+                gap: 14px;
+                padding: 10px 18px;
+            }
+
+            .brand-logo {
+                width: 108px;
+                height: 58px;
+            }
+
+            .brand-caption {
+                font-size: 9px;
+            }
+
+            main {
+                padding: 21px 18px 22px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .device-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Información del Dispenser</h1>
-        <label for="dispenserId">Introduce el ID del Dispenser:</label>
-        <input type="text" id="dispenserId" placeholder="Ej: 12345">
-        <button onclick="buscarDispenser()">Buscar</button>
-        <button onclick="openObservationsModal()">Observaciones</button>
-        <div id="result"></div>
-        <div id="error-message"></div>
-    </div>
+    <div class="page-shell">
+        <header class="brand-header">
+            <img class="brand-logo" src="./logo.png" alt="Suragua">
+            <span class="brand-divider" aria-hidden="true"></span>
+            <span class="brand-caption">Atención y servicio técnico</span>
+        </header>
 
-    <!-- Modal para observaciones -->
-    <div id="observationsModal" class="modal">
-        <div class="modal-content">
-            <span class="close-button" onclick="closeObservationsModal()">&times;</span>
-            <h2>Agregar Observaciones</h2>
-            <label for="observationsText">Escribe tus observaciones aquí:</label>
-            <textarea id="observationsText" placeholder="Ingresa tus comentarios..."></textarea>
-            <label for="contactName">Nombre y apellido:</label>
-            <input type="text" id="contactName" placeholder="Ej: Juan Pérez">
-            <label for="contactPhone">Teléfono/s de contacto:</label>
-            <input type="text" id="contactPhone" placeholder="Ej: 2804-123456 / 2804-654321">
-            <button onclick="sendObservations()">Enviar Observaciones</button>
-        </div>
+        <main>
+            <p class="eyebrow">Portal de clientes · Toyota</p>
+            <h1>Reporte de desperfectos</h1>
+            <p class="intro">Los datos del equipo se cargan automáticamente al escanear su código QR. Completá el reporte para informar un problema.</p>
+
+            <section class="card" aria-labelledby="equipment-title">
+                <h2 class="section-title" id="equipment-title">
+                    <span class="step-number" aria-hidden="true">1</span>
+                    Datos del equipo
+                </h2>
+                <form id="equipment-search" hidden>
+                    <div class="field">
+                        <label for="dispenser-id">ID del dispenser</label>
+                        <input id="dispenser-id" type="text" placeholder="Ej.: 14" required>
+                    </div>
+                    <button class="submit-button" id="search-button" type="submit">Buscar equipo</button>
+                    <p class="form-note">Si no escaneaste el QR, ingresá el ID que figura en el equipo.</p>
+                </form>
+                <div id="result" aria-live="polite">
+                    <p class="status">Esperando la identificación del equipo...</p>
+                </div>
+            </section>
+
+            <section class="card" aria-labelledby="report-title">
+                <h2 class="section-title" id="report-title">
+                    <span class="step-number" aria-hidden="true">2</span>
+                    ¿Qué problema tiene?
+                </h2>
+                <form id="report-form">
+                    <div class="field">
+                        <label for="observationsText">Describí el desperfecto</label>
+                        <textarea id="observationsText" name="observations" placeholder="Contanos qué sucede con el equipo y cuándo comenzó el problema..." required></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="contactName">Nombre completo</label>
+                        <input id="contactName" name="contactName" type="text" autocomplete="name" placeholder="Ej.: Juan Pérez" required>
+                    </div>
+                    <div class="field">
+                        <label for="contactPhone">Teléfono de contacto</label>
+                        <input id="contactPhone" name="contactPhone" type="tel" autocomplete="tel" placeholder="Ej.: 2804-123456" required>
+                    </div>
+                    <button class="submit-button" id="submit-button" type="submit" disabled>
+                        <span aria-hidden="true">✉</span>
+                        Enviar reporte
+                    </button>
+                    <p class="form-note" id="form-note">Se abrirá tu aplicación de correo con los datos del equipo y el reporte para enviar.</p>
+                </form>
+            </section>
+        </main>
     </div>
 
     <script>
-        const SPREADSHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS8AC5P-pFwTBeNyVYoqdOOcKNHsN3JwNuD8skXut107w3NN5tHL2-q90DW_Upu6MAgIb6FwQCFXsaL/pub?gid=2119377470&single=true&output=csv'; // Reemplaza con tu URL real
+        const SPREADSHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS8AC5P-pFwTBeNyVYoqdOOcKNHsN3JwNuD8skXut107w3NN5tHL2-q90DW_Upu6MAgIb6FwQCFXsaL/pub?gid=2119377470&single=true&output=csv';
         const RECIPIENT_EMAIL = 'logistica@suragua.com.ar';
+        const CLIENT_NAME = 'Toyota';
+        const resultDiv = document.getElementById('result');
+        const submitButton = document.getElementById('submit-button');
+        const equipmentSearch = document.getElementById('equipment-search');
+        const dispenserInput = document.getElementById('dispenser-id');
+        const searchButton = document.getElementById('search-button');
+        let selectedDispenserId = '';
+        let selectedDispenserInfo = '';
 
         document.addEventListener('DOMContentLoaded', () => {
             const params = new URLSearchParams(window.location.search);
-            const idFromQR = params.get('idDispenser');
-            if (idFromQR) {
-                document.getElementById('dispenserId').value = idFromQR;
-                buscarDispenser();
+            const qrDispenserId = (params.get('idDispenser') || '').trim();
+
+            if (!qrDispenserId) {
+                equipmentSearch.hidden = false;
+                resultDiv.replaceChildren();
+                return;
+            }
+
+            buscarDispenser(qrDispenserId);
+        });
+
+        dispenserInput.addEventListener('input', () => {
+            if (selectedDispenserId && dispenserInput.value.trim() !== selectedDispenserId) {
+                clearSelection();
+                setStatus('Buscá el nuevo ID antes de enviar el reporte.');
             }
         });
+
+        equipmentSearch.addEventListener('submit', async event => {
+            event.preventDefault();
+            if (searchButton.disabled) return;
+
+            const dispenserId = dispenserInput.value.trim();
+            if (!dispenserId) {
+                setStatus('Ingresá el ID del dispenser para buscar el equipo.', 'error');
+                dispenserInput.focus();
+                return;
+            }
+
+            searchButton.disabled = true;
+            dispenserInput.readOnly = true;
+            try {
+                await buscarDispenser(dispenserId);
+            } finally {
+                dispenserInput.readOnly = false;
+                searchButton.disabled = false;
+            }
+        });
+
+        function clearSelection() {
+            selectedDispenserId = '';
+            selectedDispenserInfo = '';
+            submitButton.disabled = true;
+        }
+
+        function setStatus(message, statusType = '') {
+            const status = document.createElement('p');
+            status.className = `status ${statusType}`.trim();
+            status.textContent = message;
+            resultDiv.replaceChildren(status);
+        }
 
         function parseDateString(value) {
             if (!value) return NaN;
@@ -205,22 +489,20 @@
                     } else {
                         field += char;
                     }
+                } else if (char === '"') {
+                    inQuotes = true;
+                } else if (char === ',') {
+                    row.push(field);
+                    field = '';
+                } else if (char === '\r') {
+                    continue;
+                } else if (char === '\n') {
+                    row.push(field);
+                    rows.push(row);
+                    row = [];
+                    field = '';
                 } else {
-                    if (char === '"') {
-                        inQuotes = true;
-                    } else if (char === ',') {
-                        row.push(field);
-                        field = '';
-                    } else if (char === '\r') {
-                        continue;
-                    } else if (char === '\n') {
-                        row.push(field);
-                        rows.push(row);
-                        row = [];
-                        field = '';
-                    } else {
-                        field += char;
-                    }
+                    field += char;
                 }
             }
 
@@ -229,25 +511,84 @@
                 rows.push(row);
             }
 
-            return rows.filter(r => r.some(cell => cell.trim() !== ''));
+            return rows.filter(csvRow => csvRow.some(cell => cell.trim() !== ''));
         }
 
-        async function buscarDispenser() {
-            const dispenserId = document.getElementById('dispenserId').value.trim();
-            const resultDiv = document.getElementById('result');
-            const errorMessageDiv = document.getElementById('error-message');
-            resultDiv.innerHTML = '';
-            errorMessageDiv.innerHTML = '';
+        function getDisplayLabel(header) {
+            const normalizedHeader = header.toLowerCase().replace(/\s+/g, '').replace(/[_\-.\/()]/g, '');
+            const labels = {
+                fechahora: 'Fecha del registro',
+                fechamantenimiento: 'Último mantenimiento',
+                lugardispenser: 'Ubicación',
+                sectordispenser: 'Sector',
+                observacionesmantenimiento: 'Observaciones del último servicio'
+            };
 
-            if (!dispenserId) {
-                errorMessageDiv.innerHTML = 'Por favor, introduce un ID de dispenser.';
-                return;
-            }
+            return labels[normalizedHeader] || header;
+        }
 
-            resultDiv.innerHTML = '<p>Buscando...</p>';
+        function renderDispenserDetails(dispenserId, headers, rowData, selectedDateText) {
+            const heading = document.createElement('h2');
+            heading.textContent = `Equipo ${dispenserId}`;
+
+            const grid = document.createElement('div');
+            grid.className = 'device-grid';
+
+            const fields = [
+                ['Cliente', CLIENT_NAME],
+                ['Registro seleccionado', selectedDateText]
+            ];
+
+            headers.forEach((header, index) => {
+                const originalLabel = header.trim();
+                const normalizedLabel = originalLabel.toLowerCase().replace(/\s+/g, '').replace(/[_\-.\/()]/g, '');
+                const value = (rowData[index] || '').trim();
+                if (originalLabel && value && !['usuario', 'iddispenser'].includes(normalizedLabel)) {
+                    fields.push([getDisplayLabel(originalLabel), value]);
+                }
+            });
+
+            fields.forEach(([label, value]) => {
+                const field = document.createElement('div');
+                field.className = 'device-field';
+
+                const fieldLabel = document.createElement('span');
+                fieldLabel.className = 'device-label';
+                fieldLabel.textContent = label;
+
+                const fieldValue = document.createElement('span');
+                fieldValue.className = 'device-value';
+                fieldValue.textContent = value;
+
+                field.append(fieldLabel, fieldValue);
+                grid.append(field);
+            });
+
+            resultDiv.replaceChildren(heading, grid);
+            selectedDispenserInfo = [
+                `Cliente: ${CLIENT_NAME}`,
+                `ID del Dispenser: ${dispenserId}`,
+                `Registro seleccionado: ${selectedDateText}`,
+                ...headers
+                    .map((header, index) => [header.trim(), (rowData[index] || '').trim()])
+                    .filter(([header, value]) => {
+                        const normalizedHeader = header.toLowerCase().replace(/\s+/g, '').replace(/[_\-.\/()]/g, '');
+                        return header && value && !['usuario', 'iddispenser'].includes(normalizedHeader);
+                    })
+                    .map(([header, value]) => `${getDisplayLabel(header)}: ${value}`)
+            ].join('\n');
+        }
+
+        async function buscarDispenser(dispenserId) {
+            clearSelection();
+            setStatus('Buscando los datos del equipo...', 'loading');
 
             try {
                 const response = await fetch(SPREADSHEET_URL);
+                if (!response.ok) {
+                    throw new Error(`La consulta de equipos respondió con estado ${response.status}.`);
+                }
+
                 const csvText = await response.text();
                 const rows = parseCsv(csvText);
 
@@ -286,9 +627,9 @@
                     if (rowData[idIndex] !== dispenserId) continue;
 
                     let rowTimestamp = NaN;
-                    for (const idx of dateIndices) {
-                        if (!rowData[idx]) continue;
-                        const parsedDate = parseDateString(rowData[idx]);
+                    for (const index of dateIndices) {
+                        if (!rowData[index]) continue;
+                        const parsedDate = parseDateString(rowData[index]);
                         if (!Number.isNaN(parsedDate) && (Number.isNaN(rowTimestamp) || parsedDate > rowTimestamp)) {
                             rowTimestamp = parsedDate;
                         }
@@ -308,99 +649,48 @@
                     latestData = fallbackData;
                 }
 
-                console.log('buscarDispenser:', {
-                    dispenserId,
-                    idIndex,
-                    dateIndices,
-                    selectedRow: latestData,
-                    selectedDate: latestTimestamp === -Infinity ? null : new Date(latestTimestamp).toISOString(),
-                    rowsFound: rows.filter((row, index) => index > 0 && row[idIndex] === dispenserId).length
-                });
-
-                if (latestData) {
-                    const selectedDateText = latestTimestamp !== -Infinity ? new Date(latestTimestamp).toLocaleString('es-AR') : 'Fecha no disponible';
-                    let output = '<h2>Datos del Dispenser ' + dispenserId + ':</h2>';
-                    output += `<p class="result-item"><strong>Registro seleccionado:</strong> ${selectedDateText}</p>`;
-                    headers.forEach((header, index) => {
-                        output += `<p class="result-item"><strong>${header}:</strong> ${latestData[index] || 'N/A'}</p>`;
-                    });
-                    resultDiv.innerHTML = output;
-                } else {
-                    errorMessageDiv.innerHTML = `No se encontró información para el ID de dispenser: ${dispenserId}`;
-                    resultDiv.innerHTML = '';
+                if (!latestData) {
+                    setStatus(`No se encontró información para el equipo ${dispenserId}.`, 'error');
+                    return;
                 }
 
+                const selectedDateText = latestTimestamp !== -Infinity
+                    ? new Date(latestTimestamp).toLocaleString('es-AR')
+                    : 'Fecha no disponible';
+                renderDispenserDetails(dispenserId, headers, latestData, selectedDateText);
+                selectedDispenserId = dispenserId;
+                submitButton.disabled = false;
             } catch (error) {
                 console.error('Error al cargar los datos:', error);
-                errorMessageDiv.innerHTML = 'Error al cargar los datos. Asegúrate de que el Google Sheet sea accesible públicamente y la URL es correcta.';
-                resultDiv.innerHTML = '';
+                setStatus('No se pudieron cargar los datos del equipo. Verificá la conexión y volvé a intentarlo.', 'error');
             }
         }
 
-        // Funciones para el modal de observaciones
-        function openObservationsModal() {
-            document.getElementById('observationsModal').style.display = 'flex'; // Usar flex para centrar
-        }
+        document.getElementById('report-form').addEventListener('submit', event => {
+            event.preventDefault();
 
-        function closeObservationsModal() {
-            document.getElementById('observationsModal').style.display = 'none';
-            document.getElementById('observationsText').value = ''; // Limpiar el texto al cerrar
-            document.getElementById('contactName').value = ''; // Limpiar el nombre al cerrar
-            document.getElementById('contactPhone').value = ''; // Limpiar el teléfono al cerrar
-        }
+            if (!selectedDispenserId) {
+                alert('Cargá los datos del equipo antes de enviar el reporte.');
+                return;
+            }
 
-        function sendObservations() {
             const observations = document.getElementById('observationsText').value.trim();
             const contactName = document.getElementById('contactName').value.trim();
             const contactPhone = document.getElementById('contactPhone').value.trim();
-            const dispenserId = document.getElementById('dispenserId').value.trim();
-            const resultDiv = document.getElementById('result'); // Obtener el div de resultados
 
-            if (!observations) {
-                alert('Por favor, escribe tus observaciones antes de enviar.');
+            if (!observations || !contactName || !contactPhone) {
+                alert('Completá el desperfecto, tu nombre completo y un teléfono de contacto.');
                 return;
             }
 
-            if (!contactName) {
-                alert('Por favor, ingresa tu nombre y apellido antes de enviar.');
-                return;
-            }
+            const subject = encodeURIComponent(`Reporte de desperfecto | Dispenser ID: ${selectedDispenserId}`);
+            const body = encodeURIComponent(
+                `Cliente: ${CLIENT_NAME}\nID del Dispenser: ${selectedDispenserId}\n\nDesperfecto:\n${observations}\n\nNombre completo:\n${contactName}\n\nTeléfono de contacto:\n${contactPhone}\n\nInformación del equipo:\n${selectedDispenserInfo}`
+            );
 
-            if (!contactPhone) {
-                alert('Por favor, ingresa un teléfono de contacto antes de enviar.');
-                return;
-            }
-
-            if (!dispenserId) {
-                alert('No hay un ID de dispenser seleccionado. Por favor, busca un dispenser primero.');
-                return;
-            }
-
-            let dispenserInfo = '';
-            // Recuperar la información mostrada en el resultDiv
-            if (resultDiv.innerText) {
-                // Eliminar el encabezado "Datos del Dispenser XXXX:" para evitar duplicidad
-                dispenserInfo = '\n\nInformación del Dispenser:\n' + resultDiv.innerText.replace(/Datos del Dispenser \d+:\n/, '').trim();
-            }
-
-            const subject = encodeURIComponent(`Observaciones sobre Dispenser ID: ${dispenserId}`);
-            // Incluir dispenserInfo en el cuerpo del correo
-            const body = encodeURIComponent(`ID del Dispenser: ${dispenserId}\n\nObservaciones:\n${observations}\n\nNombre y apellido:\n${contactName}\n\nTeléfono/s de contacto:\n${contactPhone}${dispenserInfo}`);
-            
-            // Usar mailto para abrir el cliente de correo predeterminado del usuario
             window.location.href = `mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${body}`;
-
-            closeObservationsModal();
-            alert('Las observaciones se han preparado para enviar en tu cliente de correo.');
-        }
-
-        // Cerrar el modal si se hace clic fuera de su contenido
-        window.onclick = function(event) {
-            const modal = document.getElementById('observationsModal');
-            if (event.target == modal) {
-                closeObservationsModal();
-            }
-        }
+            alert('El reporte se preparó en tu aplicación de correo. Revisalo y envialo para completar el aviso.');
+        });
     </script>
 </body>
 </html>
